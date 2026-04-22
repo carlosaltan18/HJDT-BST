@@ -13,8 +13,6 @@ import java.util.List;
  * <p>Lee un diccionario desde {@code diccionario.txt}, construye un BST,
  * imprime el recorrido in-order y traduce el contenido de {@code texto.txt}.</p>
  *
- * @author Tu Nombre
- * @version 1.0
  */
 public class Main {
 
@@ -26,7 +24,6 @@ public class Main {
     public static void main(String[] args) {
         Dictionary dictionary = new Dictionary();
 
-        // --- 1. Cargar diccionario ---
         try {
             dictionary.loadFromFile("diccionario.txt");
             System.out.println("Diccionario cargado exitosamente.\n");
@@ -35,7 +32,6 @@ public class Main {
             return;
         }
 
-        // --- 2. Recorrido in-order ---
         System.out.println("=== Diccionario ordenado (in-order) ===");
         List<Association<String, String>> sorted = dictionary.getSortedEntries();
         for (Association<String, String> assoc : sorted) {
@@ -43,7 +39,6 @@ public class Main {
         }
         System.out.println("\n");
 
-        // --- 3. Traducir texto.txt ---
         System.out.println("=== Traducción de texto.txt ===");
         try (BufferedReader reader = new BufferedReader(new FileReader("texto.txt"))) {
             String line;

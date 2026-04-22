@@ -10,9 +10,7 @@ import java.util.List;
  *
  * <p>Carga palabras desde un archivo con formato {@code (english, spanish)}
  * y permite traducir textos completos palabra por palabra.</p>
- *
- * @author Tu Nombre
- * @version 1.0
+
  */
 public class Dictionary {
 
@@ -55,12 +53,11 @@ public class Dictionary {
      * @return La asociación parseada, o {@code null} si el formato es inválido
      */
     private Association<String, String> parseLine(String line) {
-        // Eliminar paréntesis: (house, casa) → house, casa
         if (!line.startsWith("(") || !line.endsWith(")")) {
             return null;
         }
 
-        String content = line.substring(1, line.length() - 1); // "house, casa"
+        String content = line.substring(1, line.length() - 1);
         String[] parts = content.split(",", 2);
 
         if (parts.length != 2) {
@@ -81,7 +78,6 @@ public class Dictionary {
      * @return La traducción en español, o {@code null} si no se encontró
      */
     public String translate(String englishWord) {
-        // Clave de búsqueda: valor nulo porque solo importa la clave para compareTo
         Association<String, String> searchKey = new Association<>(englishWord.toLowerCase(), null);
         Association<String, String> found = bst.search(searchKey);
         return (found != null) ? found.getValue() : null;
@@ -103,7 +99,6 @@ public class Dictionary {
         for (int i = 0; i < tokens.length; i++) {
             String token = tokens[i];
 
-            // Separar puntuación final (. , ! ? ;)
             String punctuation = "";
             String word = token;
 

@@ -4,9 +4,6 @@ package org.hojatrabajo;
  * Nodo interno del árbol binario de búsqueda.
  *
  * @param <E> Tipo del dato almacenado en el nodo
- *
- * @author Tu Nombre
- * @version 1.0
  */
 public class BSTNode<E> {
 

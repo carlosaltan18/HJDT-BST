@@ -6,8 +6,6 @@ package org.hojatrabajo;
  * @param <K> Tipo de la clave (palabra en inglés)
  * @param <V> Tipo del valor (traducción en español)
  *
- * @author Tu Nombre
- * @version 1.0
  */
 public class Association<K extends Comparable<K>, V> implements Comparable<Association<K, V>> {
 

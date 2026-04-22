@@ -9,9 +9,7 @@ import java.util.List;
  * <p>Referencia: Bailey, D. (2007). Java Structures. McGraw-Hill.</p>
  *
  * @param <E> Tipo de los elementos; debe ser Comparable
- *
- * @author Tu Nombre
- * @version 1.0
+
  */
 public class BinaryTree<E extends Comparable<E>> {
 
@@ -53,7 +51,6 @@ public class BinaryTree<E extends Comparable<E>> {
         } else if (cmp > 0) {
             node.setRight(insertRecursive(node.getRight(), element));
         }
-        // Si cmp == 0, el elemento ya existe; no se inserta duplicado
 
         return node;
     }
